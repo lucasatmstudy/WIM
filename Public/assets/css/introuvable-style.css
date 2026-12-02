@@ -1,0 +1,22 @@
+
+/* =========================================================
+   PAGE INTROUVABLE / EN CONSTRUCTION
+   ========================================================= */
+.pageIntrouvable {
+    min-height: 60vh;
+    justify-content: center;
+}
+
+.pageIntrouvable .titreAccueil {
+    gap: 20px;
+    text-align: center;
+}
+
+.logoIntrouvable {
+    width: clamp(64px, calc(48px + 5vw), 120px);
+}
+
+.pageIntrouvable .boutonAccueil a {
+    width: auto;
+    padding: 0 24px;
+}

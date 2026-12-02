@@ -29,9 +29,9 @@ class ViewFooter {
                     </div>
                     <div class="reseauCopyright">
                         <div class="reseau">
-                            <a href="A definir"><img src="./assets/pico-logo-wim/X.svg" alt="logo X"></img></a>
-                            <a href="A definir"><img src="./assets/pico-logo-wim/facebook.svg" alt="logo Facebook"></img></a>
-                            <a href="A definir"><img src="./assets/pico-logo-wim/instagram.svg" alt="logo Instagram"></img></a>
+                            <a href="A definir"><img src="/assets/pico-logo-wim/X.svg" alt="logo X"></img></a>
+                            <a href="A definir"><img src="/assets/pico-logo-wim/facebook.svg" alt="logo Facebook"></img></a>
+                            <a href="A definir"><img src="/assets/pico-logo-wim/instagram.svg" alt="logo Instagram"></img></a>
                         </div>
                         <div class="copyright">
                             <p>Version 0.0.0</p>
@@ -50,7 +50,6 @@ class ViewFooter {
                     </div>
                 </footer>
             </body>
-            <script src="./css/style/css"></script>
             </html>
 <?php
         $this->buffer = ob_get_clean();

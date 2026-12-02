@@ -32,7 +32,7 @@ class ViewHome extends View {
             <section class="titreAccueil">
                 <h1>Bienvenue dans World Is Mine</h1>
                 <p> Grâce à WIM, créez, stockez et partagez les albums photo de vos plus beaux moments.</p>
-                <p>Commencez par créer un album ou explorez ce de la communauté.</p>
+                <p>Commencez par créer un album ou explorez ceux de la communauté.</p>
                 <span class="boutonAccueil"><a href="A definir" aria-label="Créer un Album">Créer</a><a href="A definir" aria-label="Explorer les albums">Explorer</a></span>
             </section>
             <section class="laUne">
@@ -42,25 +42,25 @@ class ViewHome extends View {
                         <a class="titreVoirPlus" href="Tout visiter">Tout voir</a>
                     </div>                
                     <div class="laUneUtilisateurUne">
-                        <a href="A definir"><img class="avatarUtilisateurUne" src=""></a>
-                        <p class="nomUtilisateurUne"></p>
-                        <p class="titreAlbumUne"></p>
+                        <!-- <a href="A definir"><img class="avatarUtilisateurUne" src="" alt=""></a> -->
+                        <p class="nomUtilisateurUne">L'équipe WIM</p>
+                        <p class="titreAlbumUne">Notre sélection du moment</p>
                     </div>
                     <div class="carousel">
                         <button class="boutonGaucheUne boutonGauche"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M169.4 297.4C156.9 309.9 156.9 330.2 169.4 342.7L361.4 534.7C373.9 547.2 394.2 547.2 406.7 534.7C419.2 522.2 419.2 501.9 406.7 489.4L237.3 320L406.6 150.6C419.1 138.1 419.1 117.8 406.6 105.3C394.1 92.8 373.8 92.8 361.3 105.3L169.3 297.3z"/></svg></button>
                         <div class="carouselFenetreUne">
                             <div class="carouselPisteUne">
                                 <a class="carouselSlideUne" href="A définir">
-                                    <img class="imgPrincipale" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=450&fit=crop">
-                                    <img class="imgSecondaire" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=450&fit=crop">
+                                    <img class="imgPrincipale" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=450&fit=crop" alt="Plage de sable au bord d'une mer turquoise">
+                                    <img class="imgSecondaire" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=450&fit=crop" alt="">
                                 </a>
                                 <a class="carouselSlideUne" href="A définir">
-                                    <img class="imgPrincipale" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=450&fit=crop" alt="Photo 2">
-                                    <img class="imgSecondaire" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=450&fit=crop" alt="Photo 2">
+                                    <img class="imgPrincipale" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=450&fit=crop" alt="Gratte-ciel vus d'en bas">
+                                    <img class="imgSecondaire" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=450&fit=crop" alt="">
                                 </a>
                                 <a class="carouselSlideUne" href="A définir">
-                                    <img class="imgPrincipale" src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=450&h=800&fit=crop" alt="Photo 3">
-                                    <img class="imgSecondaire" src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=450&h=800&fit=crop" alt="Photo 3">
+                                    <img class="imgPrincipale" src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=450&h=800&fit=crop" alt="Cerfs dans une forêt en montagne">
+                                    <img class="imgSecondaire" src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=450&h=800&fit=crop" alt="">
                                 </a>
                             </div>
                         </div>
@@ -102,7 +102,7 @@ class ViewHome extends View {
                 </div>
                 <div>
                     <p>Connectez vous pour voir vos albums</p>
-                    <span class="boutonAccueil"><a href="A definir" aria-label="Créer un Album">Connexion</a></span>
+                    <span class="boutonAccueil"><a href="<?= $_ENV['connexion'] ?>" aria-label="Créer un Album">Connexion</a></span>
                 </div>
             </div>
         </section>
@@ -110,15 +110,15 @@ class ViewHome extends View {
         <section>
             <div class="recherche">
                 <input class="elRecherche" type="text" placeholder="Rechercher, album, utilisateur ..." />
-                <button class="btnRecherche" aria-label="Rechercher"><img src="./assets/pico-logo-wim/loupe.svg" alt=""></button>
+                <button class="btnRecherche" aria-label="Rechercher"><img src="/assets/pico-logo-wim/loupe.svg" alt=""></button>
             </div>
         </section>
 <?php if (isset($_SESSION['is_logged_in']) && $_SESSION['is_logged_in'] === true): ?>
         <section class="amisAlbums">
             <div class="amisAlbumsFond fond fondBlanc">
                 <div class="amisAlbumsTitre titreSection">
-                        <h2>Les albums de mes amis</h2>
-                        <a class="titreVoirPlus" href="Tout visiter">Tout voir</a>
+                    <h2>Les albums de mes amis</h2>
+                    <a class="titreVoirPlus" href="Tout visiter">Tout voir</a>
                 </div>
                 <div class="carousel">
                     <button class="boutonGaucheArticle boutonGauche boutonGaucheAmis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M169.4 297.4C156.9 309.9 156.9 330.2 169.4 342.7L361.4 534.7C373.9 547.2 394.2 547.2 406.7 534.7C419.2 522.2 419.2 501.9 406.7 489.4L237.3 320L406.6 150.6C419.1 138.1 419.1 117.8 406.6 105.3C394.1 92.8 373.8 92.8 361.3 105.3L169.3 297.3z"/></svg></button>
@@ -235,11 +235,11 @@ class ViewHome extends View {
             </div>
             <div>
                 <p>Connectez vous ou ajoutez des amis pour voir leurs albums</p>
-                <span class="boutonAccueil"><a href="A definir" aria-label="Créer un Album">Connexion</a></span>
-                <div class="recherche">
+                <span class="boutonAccueil"><a href="<?= $_ENV['connexion'] ?>" aria-label="Créer un Album">Connexion</a></span>
+                <!-- <div class="recherche">
                     <input class="elRecherche" type="text" placeholder="Rechercher d'amis" />
-                    <button class="btnRecherche" aria-label="Rechercher"><img src="./assets/pico-logo-wim/loupe.svg" alt=""></button>
-                </div>
+                    <button class="btnRecherche" aria-label="Rechercher"><img src="/assets/pico-logo-wim/loupe.svg" alt=""></button>
+                </div> -->
             </div>
         </section>
 <?php endif; ?>
@@ -358,7 +358,7 @@ class ViewHome extends View {
             </div>
         </section>
     </Main>
-    <button class="btnUp"><img src="./assets/pico-logo-wim/flecheHaut.svg" alt="Retour haut de page"></button>
+    <button class="btnUp"><img src="/assets/pico-logo-wim/flecheHaut.svg" alt="Retour haut de page"></button>
 <?php
         $this->setBuffer(ob_get_clean());
         return $this;

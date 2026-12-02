@@ -1,84 +1,71 @@
-// Pour voir les éléments qui depassent
-document.querySelectorAll('*').forEach(el => {
-    if (el.offsetWidth > document.documentElement.offsetWidth) {
-        console.log(el);
-    }
-});
+// main.js est chargé sur TOUTES les pages.
+// Chaque bloc vérifie donc que ses éléments existent sur la page avant de les utiliser :
+// sinon document.querySelector() renvoie null, et une erreur arrêterait tout le reste du script.
 
-// scroll
-    // box-shadow
-window.addEventListener('scroll', () => {
-    const navBar = document.querySelector('header');
-    if (window.scrollY > 0) {
-        navBar.classList.add('scrolled');
-    } else {
-        navBar.classList.remove('scrolled');
-    }
-});
-    // bouton haut de page
-window.addEventListener('scroll', () => {
-    const hautPage = document.querySelector('.btnUp');
-    if (window.scrollY > 0) {
-        hautPage.classList.add('visible');
-    } else {
-        hautPage.classList.remove('visible');
-    }
-});
+// SCROLL
+    // box-shadow du header
+const navBar = document.querySelector('header');
+if (navBar) {
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 0) {
+            navBar.classList.add('scrolled');
+        } else {
+            navBar.classList.remove('scrolled');
+        }
+    });
+}
 
+    // bouton haut de page (uniquement sur l'accueil)
 const leBtn = document.querySelector('.btnUp');
-leBtn.addEventListener('click', () => {
-    window.scrollTo ({top: 0, behavior:'smooth'})
-})
+if (leBtn) {
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 0) {
+            leBtn.classList.add('visible');
+        } else {
+            leBtn.classList.remove('visible');
+        }
+    });
 
-// Ouvrir et fermer le burger
+    leBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
+
+// MENU BURGER
 const burger = document.querySelector('#logoBurger');
 const navBurger = document.querySelector('.navigationBurger');
 const fermer = document.querySelector('#elFermer');
+const btnBurger = document.querySelector('.navBarBurger');
 
-burger.addEventListener('click', () => {
-    navBurger.classList.add('ouvert');
-});
+// Ouvre ou ferme le menu, et indique son état aux lecteurs d'écran (aria-expanded)
+function switchBurger(ouvert) {
+    navBurger.classList.toggle('ouvert', ouvert);
+    if (btnBurger) {
+        btnBurger.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+    }
+}
 
-fermer.addEventListener('click', () => {
-    navBurger.classList.remove('ouvert');
-});
+if (burger && navBurger && fermer) {
+    burger.addEventListener('click', () => switchBurger(true));
+    fermer.addEventListener('click', () => switchBurger(false));
 
-document.addEventListener('click', (leClick) => {
-    if (!burger.contains(leClick.target) && !navBurger.contains (leClick.target)) {
-        navBurger.classList.remove('ouvert');
-    }       
-})
+    // Fermeture au clic en dehors du menu
+    document.addEventListener('click', (leClick) => {
+        if (!burger.contains(leClick.target) && !navBurger.contains(leClick.target)) {
+            switchBurger(false);
+        }
+    });
 
-// CAROUSEL UNE
-// Pour avoir les bonnes infos des le début
-// fetch('./dataUtilisateur.json')
-// .then(response => response.json())
-// .then(data => {
+    // Fermeture avec la touche Échap
+    document.addEventListener('keydown', (EscKey) => {
+        if (EscKey.key === 'Escape') {
+            switchBurger(false);
+        }
+    });
+}
 
-// const ImageIndexStart = document.querySelector('.imgPrincipale');
-// let src = ImageIndexStart.src;
-
-// let pseudoTrouveStart = '';
-// let profilePictureTrouveStart = '';
-// let titreTrouveStart = '';
-
-// data.users.forEach(user => {
-//     user.albums.forEach(album => {
-//         album.photos.forEach(photo => {
-//             if (src.includes(photo.url)) {
-//                 pseudoTrouveStart = user.pseudo;
-//                 profilePictureTrouveStart = user.profile_picture;
-//                 titreTrouveStart = album.title;
-//             }
-//         });
-//     });
-// });
-// document.querySelector('.nomUtilisateurUne').textContent = pseudoTrouveStart;
-// document.querySelector('.avatarUtilisateurUne').src = profilePictureTrouveStart;
-// document.querySelector('.titreAlbumUne').textContent = titreTrouveStart
-// });
-
-
+// CAROUSEL A LA UNE (uniquement sur l'accueil)
+// Les infos de l'utilisateur affiché (pseudo, avatar, titre) seront fournies plus tard par PHP.
 const laPisteUne = document.querySelector('.carouselPisteUne');
 const lesSlideUne = document.querySelectorAll('.carouselSlideUne');
 const btnGaucheUne = document.querySelector('.boutonGaucheUne');
@@ -93,60 +80,30 @@ function rotationPhotoUne(indexSlide) {
     lesPointsUne.forEach((quelPoint, quelIndex) => {
         if (quelIndex === indexSlide) {
             quelPoint.classList.add('actif');
-        }
-        else {
+        } else {
             quelPoint.classList.remove('actif');
         }
-    })
-
-    fetch('./dataUtilisateur.json')
-    .then(response => response.json())
-    .then(data => {
-
-    const ImageIndex = document.querySelectorAll('.imgPrincipale');
-    let src = ImageIndex[indexActuelUne].src;
-
-    let pseudoTrouve = '';
-    let profilePictureTrouve = '';
-    let titreTrouve = '';
-
-    data.users.forEach(user => {
-        user.albums.forEach(album => {
-            album.photos.forEach(photo => {
-                if (src.includes(photo.url)) {
-                    pseudoTrouve = user.pseudo;
-                    profilePictureTrouve = user.profile_picture;
-                    titreTrouve = album.title;
-                }
-            });
-        });
     });
-    document.querySelector('.nomUtilisateurUne').textContent = pseudoTrouve;
-    document.querySelector('.avatarUtilisateurUne').src = profilePictureTrouve;
-    document.querySelector('.titreAlbumUne').textContent = titreTrouve;
-    });
-    return indexActuelUne = indexSlide;
+    indexActuelUne = indexSlide;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+if (laPisteUne && btnGaucheUne && btnDroitUne && totalSlideUne > 0) {
     rotationPhotoUne(indexActuelUne);
-});
 
-btnDroitUne.addEventListener('click', () => {
-    rotationPhotoUne((indexActuelUne + 1) % totalSlideUne);
-});
+    btnDroitUne.addEventListener('click', () => {
+        rotationPhotoUne((indexActuelUne + 1) % totalSlideUne);
+    });
 
-btnGaucheUne.addEventListener('click', () => {
-    rotationPhotoUne((indexActuelUne - 1 + totalSlideUne) % totalSlideUne);
-});
+    btnGaucheUne.addEventListener('click', () => {
+        rotationPhotoUne((indexActuelUne - 1 + totalSlideUne) % totalSlideUne);
+    });
 
-lesPointsUne.forEach((quelPoint, toto) => {
-    quelPoint.addEventListener('click', () => rotationPhotoUne(toto));
-});
+    lesPointsUne.forEach((quelPoint, indexPoint) => {
+        quelPoint.addEventListener('click', () => rotationPhotoUne(indexPoint));
+    });
+}
 
-
-
-// CAROUSEL AMIS
+// CAROUSEL AMIS (uniquement sur l'accueil, utilisateur connecté)
 const laPisteAmis = document.querySelector('.carouselPisteAmis');
 const lesSlideAmis = document.querySelectorAll('.carouselSlideAmis');
 const btnGaucheAmis = document.querySelector('.boutonGaucheAmis');
@@ -157,21 +114,20 @@ const totalSlideAmis = lesSlideAmis.length;
 
 function rotationPhotoAmis(indexSlide) {
     laPisteAmis.style.transform = `translateX(-${indexSlide * 100}%)`;
-    return indexActuelAmis = indexSlide;
+    indexActuelAmis = indexSlide;
 }
 
-console.log(indexActuelAmis);
-console.log(totalSlideAmis)
+if (laPisteAmis && btnGaucheAmis && btnDroitAmis && totalSlideAmis > 0) {
+    btnDroitAmis.addEventListener('click', () => {
+        rotationPhotoAmis((indexActuelAmis + 1) % totalSlideAmis);
+    });
 
-btnDroitAmis.addEventListener('click', () => {
-    rotationPhotoAmis((indexActuelAmis + 1) % totalSlideAmis);
-});
+    btnGaucheAmis.addEventListener('click', () => {
+        rotationPhotoAmis((indexActuelAmis - 1 + totalSlideAmis) % totalSlideAmis);
+    });
+}
 
-btnGaucheAmis.addEventListener('click', () => {
-    rotationPhotoAmis((indexActuelAmis - 1 + totalSlideAmis) % totalSlideAmis);
-});
-
-// CAROUSEL COMMU
+// CAROUSEL COMMUNAUTE (uniquement sur l'accueil)
 const laPisteCommu = document.querySelector('.carouselPisteCommu');
 const lesSlideCommu = document.querySelectorAll('.carouselSlideCommu');
 const btnGaucheCommu = document.querySelector('.boutonGaucheCommu');
@@ -182,32 +138,34 @@ const totalSlideCommu = lesSlideCommu.length;
 
 function rotationPhotoCommu(indexSlide) {
     laPisteCommu.style.transform = `translateX(-${indexSlide * 100}%)`;
-    return indexActuelCommu = indexSlide;
+    indexActuelCommu = indexSlide;
 }
 
-console.log(indexActuelCommu);
-console.log(totalSlideCommu)
+if (laPisteCommu && btnGaucheCommu && btnDroitCommu && totalSlideCommu > 0) {
+    btnDroitCommu.addEventListener('click', () => {
+        rotationPhotoCommu((indexActuelCommu + 1) % totalSlideCommu);
+    });
 
-btnDroitCommu.addEventListener('click', () => {
-    rotationPhotoCommu((indexActuelCommu + 1) % totalSlideCommu);
-});
+    btnGaucheCommu.addEventListener('click', () => {
+        rotationPhotoCommu((indexActuelCommu - 1 + totalSlideCommu) % totalSlideCommu);
+    });
+}
 
-btnGaucheCommu.addEventListener('click', () => {
-    rotationPhotoCommu((indexActuelCommu - 1 + totalSlideCommu) % totalSlideCommu);
-});
-
-// RESPONSIVE
+// RESPONSIVE : titres raccourcis sur petit écran
 const articleAmis = document.querySelector('.amisAlbumsTitre h2');
 const articleCommu = document.querySelector('.commuAlbumsTitre h2');
 
-window.addEventListener('resize', () => {
-    const ecran = window.innerWidth;
-    if (ecran <= 769) {
-    articleAmis.innerText = 'Albums amis';
-    articleCommu.innerText = 'Albums publics';
+function adapterTitres() {
+    if (window.innerWidth <= 769) {
+        articleAmis.innerText = 'Albums amis';
+        articleCommu.innerText = 'Albums publics';
+    } else {
+        articleAmis.innerText = 'Les albums de mes amis';
+        articleCommu.innerText = 'Inspiré par la communauté';
     }
-    else {
-    articleAmis.innerText = 'Les albums de mes amis';
-    articleCommu.innerText = 'Inspiré par la communauté';
-    }
-});
+}
+
+if (articleAmis && articleCommu) {
+    adapterTitres();                                   // au chargement de la page
+    window.addEventListener('resize', adapterTitres);  // à chaque redimensionnement
+}

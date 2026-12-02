@@ -1,7 +1,7 @@
 CREATE DATABASE IF NOT EXISTS WIM CHARSET utf8mb4;
 USE WIM;
 
-CREATE TABLE IF NOT EXISTS `Role` (
+CREATE TABLE IF NOT EXISTS `role` (
 id_role INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
 type_role VARCHAR(50) NOT NULL UNIQUE
 )ENGINE=InnoDB;
@@ -48,21 +48,13 @@ id_album INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
 title VARCHAR(50) NOT NULL,
 date_album DATE NOT NULL DEFAULT (CURRENT_DATE),
 id_acces_type INT NOT NULL DEFAULT '1',
+id_user INT NOT NULL,
 CONSTRAINT fk_album_acces
 FOREIGN KEY (id_acces_type)
-REFERENCES acces_type(id_acces_type)
-)ENGINE=InnoDB;
-
-CREATE TABLE IF NOT EXISTS to_create (
-id_user INT,
-id_album INT,
-PRIMARY KEY (id_user, id_album),
-CONSTRAINT fk_to_create_user
+REFERENCES acces_type(id_acces_type),
+CONSTRAINT fk_album_user
 FOREIGN KEY (id_user)
-REFERENCES `user`(id_user),
-CONSTRAINT fk_to_create_album
-FOREIGN KEY (id_album)
-REFERENCES album(id_album)
+REFERENCES `user`(id_user)
 )ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS report_type (
@@ -75,8 +67,8 @@ CREATE TABLE IF NOT EXISTS report (
 id_report INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
 date_report DATE,
 `status` BOOLEAN NOT NULL ,
-id_photo INT,
-id_user INT,
+id_photo INT NOT NULL,
+id_user INT NOT NULL,
 CONSTRAINT fk_report_photo
 FOREIGN KEY (id_photo)
 REFERENCES photo(id_photo),

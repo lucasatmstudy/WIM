@@ -1,7 +1,7 @@
 <?php
 
 namespace Model;
-use Exception, PDO;
+use PDOException, PDO;
 
 class ModelUser extends Model{
     private ?int $id = null;
@@ -12,7 +12,7 @@ class ModelUser extends Model{
     private ?string $registrationDate = null;
     private ?int $idRole = null;
 
-    public function getId():int{
+    public function getId():?int{
         return $this->id;
     }
 
@@ -21,7 +21,7 @@ class ModelUser extends Model{
         return $this;
     }
 
-    public function getPseudo():string{
+    public function getPseudo():?string{
         return $this->pseudo;
     }
 
@@ -30,7 +30,7 @@ class ModelUser extends Model{
         return $this;
     }
 
-    public function getEmail():string{
+    public function getEmail():?string{
         return $this->email;
     }
 
@@ -39,7 +39,7 @@ class ModelUser extends Model{
         return $this;
     }
 
-    public function getPassword():string{
+    public function getPassword():?string{
         return $this->password;
     }
 
@@ -48,7 +48,7 @@ class ModelUser extends Model{
         return $this;
     }
 
-    public function getAvatar():string{
+    public function getAvatar():?string{
         return $this->avatar;
     }
 
@@ -57,7 +57,7 @@ class ModelUser extends Model{
         return $this;
     }
 
-    public function getRegistrationDate():string{
+    public function getRegistrationDate():?string{
         return $this->registrationDate;
     }
 
@@ -65,17 +65,17 @@ class ModelUser extends Model{
         $this->registrationDate=$registrationDate;
         return $this;
     }
-    public function getIdRole():string{
+    public function getIdRole():?int{
         return $this->idRole;
     }
 
-    public function setIdRole(string $idRole):self{
+    public function setIdRole(int $idRole):self{
         $this->idRole=$idRole;
         return $this;
     }
 
     public function findAll(int $idUser): ?array {
-        $req = $this->getDb()->prepare("SELECT album.id_album, album.title, album.date_album, album.id_acces_type, acces_type.type_acces, user.id_user, user.pseudo, user.avatar FROM album INNER JOIN to_create ON album.id_album = to_create.id_album INNER JOIN user ON to_create.id_user = user.id_user INNER JOIN acces_type ON album.id_acces_type = acces_type.id_acces_type WHERE user.id_user = :idUser OR acces_type.type_acces ='public' OR (acces_type.type_acces = 'friend' AND EXISTS (SELECT 1 FROM to_befriend WHERE friend_status ='accepted' AND ((id_user_sender = :idUser AND id_user_recipient = user.id_user) OR (id_user_recipient = :idUser AND id_user_sender = user.id_user)))) ORDER BY album.date_album DESC");
+        $req = $this->getDb()->prepare("SELECT album.id_album, album.title, album.date_album, album.id_acces_type, acces_type.type_acces, user.id_user, user.pseudo, user.avatar FROM album INNER JOIN user ON album.id_user = user.id_user INNER JOIN acces_type ON album.id_acces_type = acces_type.id_acces_type WHERE user.id_user = :idUser OR acces_type.type_acces = 'public' OR (acces_type.type_acces = 'friend' AND EXISTS (SELECT 1 FROM to_befriend WHERE friend_status = 'accepted' AND ((id_user_sender = :idUser AND id_user_recipient = user.id_user) OR (id_user_recipient = :idUser AND id_user_sender = user.id_user)))) ORDER BY album.date_album DESC");
 
         $req->execute([
             'idUser' => $idUser
@@ -104,14 +104,6 @@ class ModelUser extends Model{
         return $this;
     }
 
-    public function findAlbums(): array {
-        if (!$this->id) return [];
-        $req = $this->getDb()->prepare("SELECT album.id_album, album.title, album.date_album, acces_type.type_acces FROM album JOIN to_create ON album.id_album = to_create.id_album JOIN acces_type ON album.id_acces_type = acces_type.id_acces_type WHERE to_create.id_user = ?
-        ");
-        $req->execute([$this->id]);
-        return $req->fetchAll(PDO::FETCH_ASSOC);
-    }
-
     public function emailExists(string $email): bool {
         $req = $this->getDb()->prepare("SELECT user.email FROM `user` WHERE email = ?");
         $req->execute([$email]);
@@ -138,12 +130,14 @@ class ModelUser extends Model{
             $this->id = (int) $this->getDb()->lastInsertId();
             return $this->id;
 
-        }catch(EXCEPTION $error){
-            die($error->getMessage());
+        } catch (PDOException $error) {
+            //On n'affiche pas l'erreur à l'utilisateur, fuite d'informations
+            error_log($error->getMessage());
+            return null;
         }
     }
 
-    // Récupère la liste des amis acceptés de l'utilisateur courant
+    // Récupère la liste des amis
     public function findFriends(): array {
         if ($this->id === null) {
             return [];

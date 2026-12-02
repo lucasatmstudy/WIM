@@ -1,0 +1,64 @@
+/* =========================================================
+   PAGE CRÉER / MODIFIER : PHOTOS DE L'ALBUM
+   ========================================================= */
+.lienNouvelAlbum {
+    align-self: center;
+}
+
+.photosVide {
+    text-align: left;
+    font-size: 1rem;
+    opacity: 0.7;
+}
+
+.grillePhotos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.tuilePhoto {
+    position: relative;
+}
+
+.tuilePhoto img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+/* Bouton ✕ en haut à droite de chaque photo */
+.btnSupprimerPhoto {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #b3261e;
+    background-color: #ffffff;
+    color: #b3261e;
+    font-family: 'LexendBold';
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.3s linear;
+}
+
+.btnSupprimerPhoto:hover,
+.btnSupprimerPhoto:focus-visible {
+    background-color: #b3261e;
+    color: #ffffff;
+}
+
+/* Le titre "Photos (x/25)" aligné à gauche, comme les autres labels */
+p.labelFormulaire {
+    text-align: left;
+}
+
+/* Formulaire vide utilisé par les boutons ✕ : il n'a rien à afficher */
+#formSupprimerPhoto {
+    display: none;
+}

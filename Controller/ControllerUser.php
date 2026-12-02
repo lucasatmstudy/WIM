@@ -26,7 +26,14 @@ class ControllerUser extends Controller {
             return;
         }
 
-        $email = Utils::sanitize($_POST['identifiantConnexion']);
+        //Protection CSRF : le formulaire doit renvoyer le jeton de la session
+        if (!Utils::checkCsrf()) {
+            $this->viewConnect->setMessage("Action refusée : la page a expiré, veuillez réessayer.");
+            return;
+        }
+
+        $email = Utils::clean($_POST['identifiantConnexion']);
+
         //Le mot de passe n'est jamais "nettoyé" : on le compare tel quel au hash
         $password = $_POST['mpasswordConnexion'] ?? '';
 
@@ -53,13 +60,41 @@ class ControllerUser extends Controller {
             return;
         }
 
-        $email = Utils::sanitize($_POST['emailInscription']);
-        $pseudo = Utils::sanitize($_POST['pseudoInscription'] ?? '');
+        //Protection CSRF 
+        if (!Utils::checkCsrf()) {
+            $this->viewConnect->setMessage("Action refusée : la page a expiré, veuillez réessayer.");
+            return;
+        }
+
+        $email = Utils::clean($_POST['emailInscription']);
+        $pseudo = Utils::clean($_POST['pseudoInscription'] ?? '');
         $password = $_POST['passwordInscription'] ?? '';
         $confirmation = $_POST['confirmationPasswordInscription'] ?? '';
 
         if ($email === '' || $pseudo === '' || $password === '' || $confirmation === '') {
             $this->viewConnect->setMessage("Veuillez remplir tous les champs.");
+            return;
+        }
+
+        //La colonne email est limitée à 50 caractères
+        if (mb_strlen($email) > 50 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $this->viewConnect->setMessage("Adresse e-mail invalide (50 caractères maximum).");
+            return;
+        }
+
+        //LISTE BLANCHE : mêmes règles que la validation JavaScript, mais vérifiées côté serveur
+        if (!Utils::isValidPseudo($pseudo)) {
+            $this->viewConnect->setMessage("Le pseudo compte 3 à 20 caractères : lettres, chiffres, tiret, point ou underscore.");
+            return;
+        }
+
+        if (!Utils::isValidPassword($password)) {
+            $this->viewConnect->setMessage("Le mot de passe doit contenir au moins 8 caractères, dont une lettre et un chiffre.");
+            return;
+        }
+
+        if ($password !== $confirmation) {
+            $this->viewConnect->setMessage("Les mots de passe ne correspondent pas.");
             return;
         }
 
@@ -102,8 +137,27 @@ class ControllerUser extends Controller {
 
         $idUser = $this->model->create();
 
+        //Échec de l'enregistrement
+        if ($idUser === null) {
+            $this->viewConnect->setMessage("Une erreur est survenue, veuillez réessayer.");
+            return;
+        }
+
         //Le compte est créé : on connecte directement l'utilisateur
         $this->openSession((int) $idUser, $pseudo);
+    }
+
+    //Déconnexion : vide la session, la détruit, puis renvoie vers l'accueil
+    public function seDeconnecter(): void {
+        $_SESSION = [];
+
+        $params = session_get_cookie_params();
+        setcookie(session_name(), '', time() - 3600, $params['path'], $params['domain'], $params['secure'], $params['httponly']);
+
+        session_destroy();
+
+        header('Location: ' . $_ENV['accueil']);
+        exit;
     }
 
     //Ouvre la session de l'utilisateur puis redirige vers l'accueil
